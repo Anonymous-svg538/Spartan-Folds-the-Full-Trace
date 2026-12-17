@@ -68,8 +68,8 @@ Nova 式折叠方案——NIFS 折叠链 + 终步 decider——的从论文出�
 
 ```bash
 cargo build
-cargo bench --bench fold          
-cargo bench --bench chain       
+cargo bench --bench fold
+cargo bench --bench chain
 cargo run --release --example fib
 cargo run --release --example fib -- <K> <out.bin>
 ```
