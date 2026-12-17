@@ -8,7 +8,7 @@
 Nova 式折叠方案——NIFS 折叠链 + 终步 decider——的从论文出发的重新实现，构建在
 [`spartan_v1`](https://github.com/Anonymous-svg538/Spartan-Commits-the-Full-Vector)的证明系统之上。
 
-> **这里产生的证明不满足零知识性。
+> **这里产生的证明不满足零知识性。**
 
 理论依据：*Nova: Recursive Zero-Knowledge Arguments from Folding Schemes*，
 [论文](https://eprint.iacr.org/2021/370.pdf)。
