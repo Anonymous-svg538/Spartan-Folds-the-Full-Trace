@@ -1,0 +1,7 @@
+[toolchain]
+# Pinned to the exact compiler behind the published numbers, and to the same channel as the
+# pinned spartan_v1 revision (8b30116), so bench numbers stay comparable across months and
+# across the two crates; a floating `stable` silently changes codegen between sessions.
+# Bump deliberately together with the dependency pin, and re-measure the numbers when you do.
+channel = "1.98.0"
+components = ["clippy", "rustfmt"]

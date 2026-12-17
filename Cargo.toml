@@ -1,0 +1,42 @@
+[package]
+name = "spartan-folds-v1"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Nova-style folding (NIFS for committed relaxed R1CS) + a K-step folding chain + a Nova §6-style decider, built on spartan_v1. NOT zero-knowledge."
+
+[dependencies]
+# The decider's proof system, consumed as a published artifact: a git rev pin, never a path
+# dependency, so this crate builds identically anywhere and Spartan_V1 stays untouched.
+# The pin is the gated, published commit 8b30116 (origin/master contains it, re-checked
+# 2026-12-14). Allowed by the dependency policy in docs/scope.md; forbidden are any crates
+# that already implement folding, sum-check, or an R1CS proof system -- which is exactly why
+# the folding itself lives in this crate.
+spartan_v1 = { git = "https://github.com/Anonymous-svg538/Spartan-Commits-the-Full-Vector.git", rev = "8b30116" }
+# The IO hash chain (hash(vk, i, z0, z_i, U_i, r_i)) and the structure digest are built
+# on sha3, divergence 5. Same family spartan_v1's transcript uses.
+sha3 = "0.10"
+
+[dev-dependencies]
+# Spartan_V1 again, with its `test-helpers` feature on, so the integration tests can use its
+# fixtures; the normal build never sees dev-deps, so consumers of this crate do not pay for
+# them (the same self-dependency trick Spartan_V1 uses for its own tests).
+spartan_v1 = { git = "https://github.com/Anonymous-svg538/Spartan-Commits-the-Full-Vector.git", rev = "8b30116", features = ["test-helpers"] }
+# Property tests over the fold/chain API (tests/properties.rs).
+proptest = "1.12.0"
+# RNG for fixtures; same major version as spartan_v1's own, so no duplicate in the lock.
+rand = "0.8"
+
+[[bench]]
+name = "fold"
+harness = false
+
+[[bench]]
+name = "chain"
+harness = false
+
+[profile.release]
+# Benchmark reproducibility: stable performance plus usable symbols (Spartan_V1's profile).
+debug = 1
+codegen-units = 1
+lto = "thin"

@@ -1,0 +1,19 @@
+# Build artifacts
+/target
+**/*.rs.bk
+*.pdb
+
+# Python bytecode (gate scripts)
+__pycache__/
+*.pyc
+
+# Proof byte files written by `cargo run --release --example fib -- <K> <out.bin>`
+# at the repo root (one currently sits in the root as proof.bin)
+/*.bin
+
+# Second publication batch: under human review, not in the first upload.
+# Delete these three lines when the batch is published.
+/tests
+/scripts
+/docs
+
