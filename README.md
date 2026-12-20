@@ -8,7 +8,7 @@
 Nova 式折叠方案——NIFS 折叠链 + 终步 decider——的从论文出发的重新实现，构建在
 [`spartan_v1`](https://github.com/Anonymous-svg538/Spartan-Commits-the-Full-Vector)的证明系统之上。
 
-> **这里产生的证明不满足零知识性。**
+> **这里产生的证明不满足零知识性。** 承诺无盲化（见偏离 3）。
 
 理论依据：*Nova: Recursive Zero-Knowledge Arguments from Folding Schemes*，
 [论文](https://eprint.iacr.org/2021/370.pdf)。
@@ -40,7 +40,7 @@ Nova 式折叠方案——NIFS 折叠链 + 终步 decider——的从论文出�
 
 ### Benches数据
 
-测试环境为单核AMD Ryzen 7 9700X，128GB内存，Windows 11。论文Figure 1提供的实验数据来自于Azure F32s v2，16 核，64GB内存的测试环境。
+测试环境为单线程运行的 AMD Ryzen 7 9700X，128GB内存，Windows 11。论文Figure 1提供的实验数据来自于Azure F32s v2，16 核，64GB内存的测试环境。
 
 **电路规模2^10，链的步数2^8情形的开销情况，与逐个验证的开销对比**，以下为`benches/chain.rs`的测试结果
 
@@ -107,7 +107,7 @@ MIT。见 `LICENSE`。
 
 A from-paper reimplementation of a Nova-style folding scheme — a NIFS folding chain plus a terminal decider — built on the proof system of [`spartan_v1`](https://github.com/Anonymous-svg538/Spartan-Commits-the-Full-Vector).
 
-> **The proofs produced here are not zero-knowledge.**
+> **The proofs produced here are not zero-knowledge.** The commitments are unblinded (divergence 3).
 
 Basis: *Nova: Recursive Zero-Knowledge Arguments from Folding Schemes*, [paper](https://eprint.iacr.org/2021/370.pdf).
 
@@ -139,7 +139,7 @@ Six deliberate divergences:
 
 ### Benches
 
-The test environment is a single-core AMD Ryzen 7 9700X with 128 GB of memory, on Windows 11. The experimental data in the paper's Figure 1 comes from an Azure F32s v2 with 16 cores and 64 GB of memory.
+The test environment is a single-threaded run on an AMD Ryzen 7 9700X with 128 GB of memory, on Windows 11. The experimental data in the paper's Figure 1 comes from an Azure F32s v2 with 16 cores and 64 GB of memory.
 
 **Costs at circuit size 2^10 and 2^8 chain steps, compared with verifying one by one** — results from `benches/chain.rs`:
 
